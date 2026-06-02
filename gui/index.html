@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sentiment Predictor</title>
+</head>
+<body style="font-family: Arial; text-align: center; margin-top: 100px;">
+
+    <h1>Social Media Sentiment Analyzer</h1>
+
+    <input type="text" id="text" placeholder="Enter text here" style="width:300px; padding:8px;">
+    
+    <br><br>
+
+    <select id="model" style="padding:8px;">
+        <option value="lr">Logistic Regression</option>
+        <option value="svm">SVM</option>
+    </select>
+    <br><br>
+    <button onclick="predict()" style="padding:10px 20px;">Predict</button>
+
+    <h2 id="result"></h2>
+
+    <script>
+        async function predict() {
+            const text = document.getElementById("text").value;
+            const model = document.getElementById("model").value;
+            const response = await fetch("/predict", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({ text: text, model: model })
+            });
+            const data = await response.json();
+            document.getElementById("result").innerText =
+                "Prediction: " + data.prediction;}
+    </script>
+</body>
+</html>
+
